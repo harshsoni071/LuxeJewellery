@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background-color: #fdfcf8;
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .gold-gradient {
+    background: linear-gradient(135deg, #c9a84c 0%, #dcc06a 40%, #b8922f 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #c9a84c, #dcc06a, #9a7426);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold-600 via-gold-500 to-gold-700 text-white font-body font-medium tracking-widest uppercase text-xs px-8 py-3 transition-all duration-300 hover:shadow-lg hover:shadow-gold-500/30 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline-gold {
+    @apply border border-gold-500 text-gold-600 font-body font-medium tracking-widest uppercase text-xs px-8 py-3 transition-all duration-300 hover:bg-gold-500 hover:text-white hover:-translate-y-0.5;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-light text-gray-900 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply font-accent text-xs tracking-[0.3em] uppercase text-gold-600 mb-3;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #f0ece4 25%, #e8e2d6 50%, #f0ece4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .divider-gold {
+    @apply flex items-center gap-4 my-4;
+  }
+
+  .divider-gold::before,
+  .divider-gold::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent;
+  }
+
+  .nav-link {
+    @apply font-body text-sm tracking-widest uppercase text-gray-700 hover:text-gold-600 transition-colors duration-200 relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-px bg-gold-500 transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fdfcf8; }
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9a7426; }
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #c9a84c var(--value, 50%), #e5e0d5 var(--value, 50%));
+  outline: none;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #c9a84c;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+}
+
+/* Toast customization */
+.toast-luxe {
+  font-family: 'Jost', sans-serif !important;
+  font-size: 13px !important;
+  letter-spacing: 0.05em !important;
+}
